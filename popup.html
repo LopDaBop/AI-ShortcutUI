@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>🎓 Miro AI Tutor</h1>
+    <div id="status" class="status">Loading…</div>
+  </header>
+
+  <section>
+    <label for="question">Your question <span class="muted">(optional)</span></label>
+    <textarea id="question" rows="2" placeholder="Leave empty to answer every question on screen, or ask e.g. “explain step 3”"></textarea>
+  </section>
+
+  <section>
+    <button id="snapshotBtn" class="primary">📸 Snapshot screen &amp; answer</button>
+    <div class="muted small">Answers what is visible in this tab right now. Shortcut: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></div>
+  </section>
+
+  <section>
+    <label for="frameNumber">Answer a specific Miro frame</label>
+    <div class="row">
+      <input id="frameNumber" type="number" min="1" step="1" inputmode="numeric" placeholder="Frame #">
+      <button id="frameBtn" class="secondary">Go &amp; answer</button>
+    </div>
+    <div class="muted small">Moves only <em>your</em> view to that frame, then answers it. Uses the frame title (e.g. “Frame 5”) if one matches, otherwise counts rows top→bottom, left→right.</div>
+  </section>
+
+  <div id="message" class="message" hidden></div>
+
+  <section id="historySection" hidden>
+    <div class="label-row"><label>Recent answers</label><button id="clearHistoryBtn" class="link">clear</button></div>
+    <div id="history"></div>
+  </section>
+
+  <footer>
+    <button id="clearBtn" class="link">Hide answers on page</button>
+    <button id="diagBtn" class="link">Check setup</button>
+  </footer>
+  <pre id="diag" class="diag" hidden></pre>
+
+  <script src="popup.js"></script>
+</body>
+</html>

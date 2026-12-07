@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Miro AI Tutor",
+  "version": "2.0.0",
+  "description": "Snapshot your screen or a numbered Miro frame and get private AI answers in an overlay only you can see.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": [
+    "https://miro.com/*",
+    "https://*.miro.com/*",
+    "https://lingid.ee/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://openrouter.ai/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Miro AI Tutor",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "snapshot": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Snapshot the current tab and answer"
+    },
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+A" }
+    }
+  }
+}

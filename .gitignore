@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+*.log
+.env
+# Personal keys live here - never commit it.
+config.js
